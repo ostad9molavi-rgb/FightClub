@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فایت کلاب</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet" type="text/css" />
+  <style>
+    :root {
+      --bg: #050608;
+      --panel: rgba(17, 18, 24, 0.88);
+      --panel-2: rgba(25, 27, 35, 0.96);
+      --text: #f5f7fb;
+      --muted: #a7b0c0;
+      --accent: #ff2d55;
+      --accent-2: #7c5cff;
+      --border: rgba(255,255,255,0.08);
+      --glow: rgba(255,45,85,0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Vazir, Tahoma, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top right, rgba(124,92,255,0.18), transparent 28%),
+        radial-gradient(circle at bottom left, rgba(255,45,85,0.14), transparent 30%),
+        linear-gradient(180deg, #040507 0%, #090c12 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      backdrop-filter: blur(16px);
+      background: rgba(5, 6, 8, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 20px var(--glow);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 20px;
+    }
+
+    .menu-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: 0.25s;
+      color: white;
+    }
+
+    .menu-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      border-color: rgba(255,255,255,0.15);
+    }
+
+    .hamburger {
+      width: 20px;
+      height: 16px;
+      position: relative;
+    }
+
+    .hamburger span {
+      position: absolute;
+      width: 100%;
+      height: 2px;
+      background: white;
+      border-radius: 999px;
+      left: 0;
+      transition: 0.3s;
+    }
+
+    .hamburger span:nth-child(1) { top: 0; }
+    .hamburger span:nth-child(2) { top: 7px; }
+    .hamburger span:nth-child(3) { top: 14px; }
+
+    .menu-btn.active .hamburger span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .menu-btn.active .hamburger span:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-btn.active .hamburger span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px 18px;
+      display: none;
+    }
+
+    nav.open {
+      display: block;
+      animation: drop 0.25s ease;
+    }
+
+    @keyframes drop {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+
+    .nav-list li {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .nav-list li:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,0.15);
+    }
+
+    .nav-list button {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 14px 16px;
+      cursor: pointer;
+      text-align: right;
+      font-size: 1rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 34px 20px 70px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(255,45,85,0.11), rgba(124,92,255,0.11));
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 42px 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background: radial-gradient(circle, rgba(255,255,255,0.08), transparent 35%);
+      pointer-events: none;
+      transform: rotate(16deg);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .neon {
+      color: var(--accent);
+      text-shadow: 0 0 16px rgba(255,45,85,0.45);
+    }
+
+    .hero p {
+      color: var(--muted);
+      line-height: 2;
+      max-width: 900px;
+      position: relative;
+      font-size: 1.03rem;
+    }
+
+    .info-box {
+      margin-top: 24px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      min-height: 160px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      transition: 0.3s;
+    }
+
+    .info-box.show {
+      box-shadow: 0 0 22px rgba(255,45,85,0.12);
+      border-color: rgba(255,45,85,0.18);
+    }
+
+    .info-title {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .info-text {
+      color: var(--muted);
+      line-height: 2;
+      font-size: 1rem;
+    }
+
+    .footer {
+      margin-top: 24px;
+      text-align: center;
+      color: #748095;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">FC</div>
+        <span>فایت کلاب</span>
+      </div>
+
+      <button class="menu-btn" id="menuBtn" aria-label="منو">
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </button>
+    </div>
+
+    <nav id="navMenu">
+      <ul class="nav-list">
+        <li><button onclick="showContent('home')">خانه</button></li>
+        <li><button onclick="showContent('links')">لینک‌ها</button></li>
+        <li><button onclick="showContent('admins')">ادمین‌ها و مالک</button></li>
+        <li><button onclick="showContent('about')">درباره ما</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="home">
+      <h1>فایت کلاب <span class="neon">اصلی</span></h1>
+      <p>
+        فایت کلاب یک فضای خاص و پرانرژی برای ارتباط و ورود به جامعه‌ی اصلی بله است.
+        برای دیدن بخش‌های مختلف، روی گزینه‌های منوی همبرگری بالا کلیک کن.
+      </p>
+
+      <div class="info-box show" id="contentBox">
+        <div class="info-title">خوش آمدی</div>
+        <div class="info-text">
+          از منوی بالا یکی از بخش‌ها را انتخاب کن تا اطلاعات آن همین‌جا نمایش داده شود.
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      © تمامی حقوق محفوظ است — فایت کلاب
+    </div>
+  </main>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navMenu = document.getElementById("navMenu");
+    const contentBox = document.getElementById("contentBox");
+
+    menuBtn.addEventListener("click", () => {
+      navMenu.classList.toggle("open");
+      menuBtn.classList.toggle("active");
+    });
+
+    function showContent(section) {
+      navMenu.classList.remove("open");
+      menuBtn.classList.remove("active");
+
+      const data = {
+        home: {
+          title: "فایت کلاب",
+          text: "فایت کلاب اصلی بله ابتدا توسط رضا مظفری ساخته شد و تا به امروز چند مالک داشته  و هم اکنون مالک فایت کلاب اصلی بله آرشان اسپریت می باشد."
+        },
+        links: {
+          title: "لینک‌ها",
+          text: `@link_fight_club_ble<br><br>با وارد کردن این آیدی در بله و کلیک روی آن وارد فایت کلاب شوید.`
+        },
+        admins: {
+          title: "ادمین‌ها و مالک",
+          text: `مالک: آرشان اسپریت<br><br>ادمین‌ها: استاد امیر، ممد کایل، نئورگان، لوسیفر، ممد استریت، امیر استریت`
+        },
+        about: {
+          title: "درباره ما",
+          text: " این سایت توسط استاد امیر ساخته شده و هنوز به صورت بتا می باشد   ."
+        }
+      };
+
+      contentBox.classList.remove("show");
+      setTimeout(() => {
+        contentBox.innerHTML = `
+          <div class="info-title">${data[section].title}</div>
+          <div class="info-text">${data[section].text}</div>
+        `;
+        contentBox.classList.add("show");
+      }, 120);
+    }
+
+    // کلیک بیرون از منو
+    window.addEventListener("click", (e) => {
+      if (!e.target.closest("header")) {
+        navMenu.classList.remove("open");
+        menuBtn.classList.remove("active");
+      }
+    });
+  </script>
+</body>
+</html>
